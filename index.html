@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth bg-black">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Obsidian | Bespoke Climate Control</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Lato', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    colors: {
+                        obsidian: {
+                            900: '#0a0a0a',
+                            800: '#111111',
+                            700: '#1a1a1a',
+                            600: '#2a2a2a',
+                        },
+                        champagne: {
+                            DEFAULT: '#C5A059',
+                            light: '#E2C78A',
+                            dark: '#A38040',
+                            muted: 'rgba(197, 160, 89, 0.2)'
+                        }
+                    },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0a0a0a;
+            color: #ffffff;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Delicate gold border accents */
+        .border-gold-thin {
+            border: 1px solid rgba(197, 160, 89, 0.3);
+        }
+
+        .border-gold-b {
+            border-bottom: 1px solid rgba(197, 160, 89, 0.3);
+        }
+
+        .hover-gold:hover {
+            border-color: rgba(197, 160, 89, 0.8);
+            box-shadow: 0 0 20px rgba(197, 160, 89, 0.1);
+        }
+
+        /* Moody Image Treatment */
+        .img-moody {
+            filter: grayscale(100%) contrast(1.2) brightness(0.7);
+            transition: filter 0.7s ease;
+        }
+
+        .img-moody:hover {
+            filter: grayscale(60%) contrast(1.1) brightness(0.9);
+        }
+
+        /* Elegant button */
+        .btn-bespoke {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            z-index: 1;
+        }
+
+        .btn-bespoke::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(197, 160, 89, 0.2), transparent);
+            transition: all 0.6s ease;
+            z-index: -1;
+        }
+
+        .btn-bespoke:hover::before {
+            left: 100%;
+        }
+
+        /* Slow fade-in animations */
+        @keyframes slowFadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade {
+            animation: slowFadeUp 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+            opacity: 0;
+        }
+
+        .delay-1 {
+            animation-delay: 0.2s;
+        }
+
+        .delay-2 {
+            animation-delay: 0.4s;
+        }
+
+        .delay-3 {
+            animation-delay: 0.6s;
+        }
+    </style>
+</head>
+
+<body class="selection:bg-champagne selection:text-black">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-obsidian-900/90 backdrop-blur-md border-gold-b transition-all duration-500">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex items-center justify-between h-24">
+
+                <!-- Desktop Left Links -->
+                <div class="hidden md:flex items-center space-x-10 flex-1">
+                    <a href="#philosophy"
+                        class="text-xs uppercase tracking-[0.2em] text-gray-400 hover:text-champagne transition-colors duration-300">The
+                        Philosophy</a>
+                    <a href="#collection"
+                        class="text-xs uppercase tracking-[0.2em] text-gray-400 hover:text-champagne transition-colors duration-300">Our
+                        Collection</a>
+                </div>
+
+                <!-- Logo (Centered) -->
+                <div class="flex-shrink-0 flex flex-col items-center justify-center cursor-pointer px-4">
+                    <span
+                        class="font-serif text-2xl lg:text-3xl tracking-widest text-white uppercase leading-none">Obsidian</span>
+                    <span class="text-[0.6rem] uppercase tracking-[0.4em] text-champagne mt-2">Bespoke Climate</span>
+                </div>
+
+                <!-- Desktop Right Links / CTA -->
+                <div class="hidden md:flex items-center justify-end space-x-10 flex-1">
+                    <a href="#concierge"
+                        class="text-xs uppercase tracking-[0.2em] text-gray-400 hover:text-champagne transition-colors duration-300">Concierge</a>
+                    <a href="#consultation"
+                        class="btn-bespoke border-gold-thin px-6 py-3 text-xs uppercase tracking-[0.15em] text-champagne hover:bg-champagne hover:text-black transition-all duration-500">
+                        Private Consultation
+                    </a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button class="text-champagne focus:outline-none">
+                        <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
+                                d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen min-h-[800px] flex items-center justify-center overflow-hidden bg-obsidian-900">
+        <!-- Background Image -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=2500&q=80"
+                alt="Luxury Estate Interior"
+                class="w-full h-full object-cover opacity-40 img-moody scale-105 transform origin-center transition-transform duration-[20s] hover:scale-100">
+            <div class="absolute inset-0 bg-gradient-to-b from-obsidian-900/80 via-obsidian-900/60 to-obsidian-900">
+            </div>
+            <div
+                class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(197,160,89,0.05)_0%,transparent_60%)]">
+            </div>
+        </div>
+
+        <!-- Hero Content -->
+        <div class="relative z-10 w-full max-w-5xl mx-auto px-6 lg:px-8 text-center mt-20">
+            <p class="text-champagne text-xs uppercase tracking-[0.4em] mb-8 animate-fade font-semibold">Engineering the
+                Invisible</p>
+
+            <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl text-white mb-8 animate-fade delay-1 leading-[1.1]">
+                Mastery over <br>
+                <span class="italic font-light text-gray-300">atmosphere.</span>
+            </h1>
+
+            <p
+                class="mt-6 text-sm md:text-base text-gray-400 max-w-2xl mx-auto font-light tracking-wide leading-relaxed animate-fade delay-2">
+                Discreet, whisper-quiet, and absolute. We provide uncompromising climate and air purification systems
+                for the world's most exclusive residences.
+            </p>
+
+            <div class="mt-14 animate-fade delay-3">
+                <a href="#consultation"
+                    class="inline-flex items-center justify-center border-b border-champagne pb-2 text-sm uppercase tracking-[0.2em] text-white hover:text-champagne transition-colors duration-300 group">
+                    Request an Audience
+                    <svg class="w-4 h-4 ml-3 group-hover:translate-x-2 transition-transform duration-300" fill="none"
+                        stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
+                            d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+
+        <!-- Vertical Scroll Line -->
+        <div class="absolute bottom-0 left-1/2 transform -translate-x-1/2 flex flex-col items-center">
+            <div class="w-[1px] h-24 bg-gradient-to-b from-champagne to-transparent"></div>
+        </div>
+    </section>
+
+    <!-- The Philosophy -->
+    <section id="philosophy" class="py-32 bg-obsidian-900 relative">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-20 items-center">
+
+                <div class="order-2 lg:order-1 relative">
+                    <div class="aspect-[3/4] overflow-hidden border-gold-thin p-3">
+                        <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1000&q=80"
+                            alt="Minimalist vent architecture" class="w-full h-full object-cover img-moody">
+                    </div>
+                    <!-- Decorative Gold Square -->
+                    <div
+                        class="absolute -bottom-6 -left-6 w-24 h-24 border border-champagne z-10 hidden md:block backdrop-blur-sm bg-obsidian-900/50">
+                    </div>
+                </div>
+
+                <div class="order-1 lg:order-2">
+                    <div class="flex items-center gap-4 mb-8">
+                        <div class="w-12 h-[1px] bg-champagne"></div>
+                        <span class="text-xs uppercase tracking-[0.3em] text-champagne">The Philosophy</span>
+                    </div>
+
+                    <h2 class="font-serif text-4xl lg:text-5xl text-white leading-tight mb-8">
+                        Luxury is defined by what you <span class="italic text-gray-400">do not</span> notice.
+                    </h2>
+
+                    <div class="space-y-6 text-gray-400 font-light tracking-wide leading-relaxed text-sm lg:text-base">
+                        <p>
+                            A true luxury estate should not be interrupted by the mechanical hum of traditional HVAC
+                            systems, nor should its architecture be marred by unsightly grilles.
+                        </p>
+                        <p>
+                            At Obsidian, we collaborate directly with leading architects and interior designers to
+                            conceal our high-velocity, high-efficiency systems seamlessly into your millwork, ceilings,
+                            and floors.
+                        </p>
+                        <p>
+                            The result is pure, perfectly tempered air, delivered in absolute silence.
+                        </p>
+                    </div>
+
+                    <div class="mt-12 grid grid-cols-2 gap-8 border-t border-obsidian-700 pt-8">
+                        <div>
+                            <p class="font-serif text-3xl text-white mb-2">0<span
+                                    class="text-champagne text-lg">dB</span></p>
+                            <p class="text-xs uppercase tracking-widest text-gray-500">Acoustic Signature</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-3xl text-white mb-2">99.9<span
+                                    class="text-champagne text-lg">%</span></p>
+                            <p class="text-xs uppercase tracking-widest text-gray-500">Pathogen Filtration</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Services / The Collection -->
+    <section id="collection" class="py-32 bg-obsidian-800 border-y border-obsidian-700">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-20">
+                <span class="text-xs uppercase tracking-[0.3em] text-champagne mb-4 block">Our Capabilities</span>
+                <h2 class="font-serif text-4xl lg:text-5xl text-white mb-6">The Obsidian Collection</h2>
+                <div class="w-px h-12 bg-champagne mx-auto"></div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div
+                    class="bg-obsidian-900 p-12 border-gold-thin hover-gold transition-all duration-500 group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-6 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <span class="font-serif text-6xl text-champagne italic">I</span>
+                    </div>
+                    <h3 class="font-serif text-2xl text-white mb-4 relative z-10">Architectural Integration</h3>
+                    <p class="text-sm text-gray-400 font-light leading-relaxed mb-8 relative z-10">
+                        Custom-milled linear diffusers and concealed high-velocity systems designed to vanish into your
+                        aesthetic vision.
+                    </p>
+                    <a href="#"
+                        class="text-xs uppercase tracking-[0.2em] text-champagne group-hover:text-white transition-colors relative z-10 flex items-center">
+                        Explore <svg class="w-3 h-3 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
+                                d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- Service 2 -->
+                <div
+                    class="bg-obsidian-900 p-12 border-gold-thin hover-gold transition-all duration-500 group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-6 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <span class="font-serif text-6xl text-champagne italic">II</span>
+                    </div>
+                    <h3 class="font-serif text-2xl text-white mb-4 relative z-10">Atmospheric Purity</h3>
+                    <p class="text-sm text-gray-400 font-light leading-relaxed mb-8 relative z-10">
+                        Hospital-grade HEPA filtration, bipolar ionization, and precise humidity control to protect fine
+                        art, wine collections, and your family's health.
+                    </p>
+                    <a href="#"
+                        class="text-xs uppercase tracking-[0.2em] text-champagne group-hover:text-white transition-colors relative z-10 flex items-center">
+                        Explore <svg class="w-3 h-3 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
+                                d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- Service 3 -->
+                <div
+                    class="bg-obsidian-900 p-12 border-gold-thin hover-gold transition-all duration-500 group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-6 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <span class="font-serif text-6xl text-champagne italic">III</span>
+                    </div>
+                    <h3 class="font-serif text-2xl text-white mb-4 relative z-10">Estate Automation</h3>
+                    <p class="text-sm text-gray-400 font-light leading-relaxed mb-8 relative z-10">
+                        Military-grade encryption for climate control data, integrated flawlessly with Lutron, Crestron,
+                        and Savant smart estate ecosystems.
+                    </p>
+                    <a href="#"
+                        class="text-xs uppercase tracking-[0.2em] text-champagne group-hover:text-white transition-colors relative z-10 flex items-center">
+                        Explore <svg class="w-3 h-3 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
+                                d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- White-Glove Concierge -->
+    <section id="concierge" class="relative py-32 overflow-hidden bg-obsidian-900">
+        <!-- Abstract BG -->
+        <div
+            class="absolute right-0 top-1/2 transform -translate-y-1/2 w-1/2 h-full bg-gradient-radial from-obsidian-700 to-obsidian-900 opacity-50 z-0">
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-16">
+
+                <div class="md:w-1/2">
+                    <h2 class="font-serif text-4xl lg:text-5xl text-white mb-8">White-Glove <br><span
+                            class="italic text-champagne">Concierge Maintenance</span></h2>
+                    <p class="text-gray-400 font-light leading-relaxed mb-8">
+                        Our relationship does not end at installation. Obsidian clients receive exclusive access to our
+                        24/7 dedicated concierge engineering team.
+                    </p>
+                    <ul class="space-y-4 text-sm text-gray-300 font-light">
+                        <li class="flex items-center gap-4">
+                            <div class="w-1.5 h-1.5 rounded-full bg-champagne"></div>
+                            Proactive telemetry monitoring to detect anomalies before you feel them.
+                        </li>
+                        <li class="flex items-center gap-4">
+                            <div class="w-1.5 h-1.5 rounded-full bg-champagne"></div>
+                            Discrete, scheduled maintenance visits that respect your privacy.
+                        </li>
+                        <li class="flex items-center gap-4">
+                            <div class="w-1.5 h-1.5 rounded-full bg-champagne"></div>
+                            Guaranteed 2-hour response time for elite members.
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="md:w-5/12 relative">
+                    <div class="border border-obsidian-600 p-2 relative bg-obsidian-900">
+                        <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=800&q=80"
+                            alt="Professional technician checking panel"
+                            class="w-full h-auto img-moody border border-obsidian-700">
+
+                        <!-- Floating badge -->
+                        <div
+                            class="absolute -bottom-6 -left-6 bg-obsidian-800 border-gold-thin p-6 shadow-2xl backdrop-blur-md">
+                            <p class="text-xs uppercase tracking-widest text-champagne mb-1">Status</p>
+                            <p class="font-serif text-white text-xl">Operational Excellence</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Consultation Form -->
+    <section id="consultation" class="py-32 bg-obsidian-900 border-t border-obsidian-700 relative">
+        <div class="max-w-4xl mx-auto px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16">
+                <svg class="w-8 h-8 text-champagne mx-auto mb-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
+                        d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z">
+                    </path>
+                </svg>
+                <h2 class="font-serif text-3xl lg:text-4xl text-white mb-4">Request a Private Consultation</h2>
+                <p class="text-gray-400 text-sm font-light uppercase tracking-widest">Strictly Confidential</p>
+            </div>
+
+            <div class="bg-obsidian-800 p-10 lg:p-16 border-gold-thin">
+                <form class="space-y-8">
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest text-gray-500 mb-2">Principals
+                                Name</label>
+                            <input type="text"
+                                class="w-full bg-transparent border-b border-obsidian-600 focus:border-champagne py-3 text-white focus:outline-none transition-colors font-light text-sm"
+                                placeholder="e.g. A. Rothschild">
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest text-gray-500 mb-2">Representative /
+                                Estate Manager (Optional)</label>
+                            <input type="text"
+                                class="w-full bg-transparent border-b border-obsidian-600 focus:border-champagne py-3 text-white focus:outline-none transition-colors font-light text-sm">
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest text-gray-500 mb-2">Direct Contact
+                                Number</label>
+                            <input type="tel"
+                                class="w-full bg-transparent border-b border-obsidian-600 focus:border-champagne py-3 text-white focus:outline-none transition-colors font-light text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest text-gray-500 mb-2">Property Location
+                                (City / Region)</label>
+                            <input type="text"
+                                class="w-full bg-transparent border-b border-obsidian-600 focus:border-champagne py-3 text-white focus:outline-none transition-colors font-light text-sm">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest text-gray-500 mb-2">Nature of
+                            Inquiry</label>
+                        <textarea rows="3"
+                            class="w-full bg-transparent border-b border-obsidian-600 focus:border-champagne py-3 text-white focus:outline-none transition-colors font-light text-sm"
+                            placeholder="Please provide brief details regarding the property or architectural project..."></textarea>
+                    </div>
+
+                    <div class="pt-6 text-center">
+                        <button type="button"
+                            class="btn-bespoke bg-white text-black px-12 py-4 text-xs uppercase tracking-[0.2em] font-bold hover:bg-champagne transition-colors">
+                            Submit Inquiry
+                        </button>
+                        <p class="text-[0.6rem] uppercase tracking-widest text-gray-600 mt-6">Our director of client
+                            relations will contact you within 24 hours.</p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-obsidian-900 border-t border-obsidian-800 pt-20 pb-10">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div
+                class="flex flex-col md:flex-row justify-between items-center md:items-start gap-10 mb-16 text-center md:text-left">
+
+                <div>
+                    <span class="font-serif text-2xl tracking-widest text-white uppercase block mb-1">Obsidian</span>
+                    <span class="text-[0.6rem] uppercase tracking-[0.4em] text-champagne block mb-6">Bespoke
+                        Climate</span>
+                    <p class="text-xs text-gray-500 font-light max-w-xs mx-auto md:mx-0">
+                        The pinnacle of architectural climate engineering and air purification for luxury estates
+                        worldwide.
+                    </p>
+                </div>
+
+                <div class="flex flex-col md:flex-row gap-10 md:gap-20">
+                    <div>
+                        <h4 class="text-xs uppercase tracking-[0.2em] text-white mb-6">Directory</h4>
+                        <ul class="space-y-4 text-xs text-gray-500 font-light">
+                            <li><a href="#" class="hover:text-champagne transition-colors">The Philosophy</a></li>
+                            <li><a href="#" class="hover:text-champagne transition-colors">The Collection</a></li>
+                            <li><a href="#" class="hover:text-champagne transition-colors">Concierge Services</a></li>
+                            <li><a href="#" class="hover:text-champagne transition-colors">Architects & Trade</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-xs uppercase tracking-[0.2em] text-white mb-6">Contact</h4>
+                        <ul class="space-y-4 text-xs text-gray-500 font-light">
+                            <li>concierge@obsidianclimate.com</li>
+                            <li>+1 (800) 555-0199</li>
+                            <li class="pt-2">
+                                Global Headquarters<br>
+                                One World Trade Center, Suite 80<br>
+                                New York, NY 10007
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div
+                class="border-t border-obsidian-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-[0.6rem] uppercase tracking-widest text-gray-600">
+                <p>&copy; 2026 Obsidian Climate Engineering. All rights reserved.</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="hover:text-champagne transition-colors">Privacy</a>
+                    <a href="#" class="hover:text-champagne transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>
